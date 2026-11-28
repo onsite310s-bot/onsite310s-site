@@ -313,13 +313,13 @@ footer .social a{padding:6px 10px}
 .sample .sub{margin:-4px 0 10px;color:#8d9ca4;font-size:14px}
 .sample .fcards{display:grid;gap:8px}
 .sample .fc{display:grid;grid-template-columns:44px 1fr;gap:12px;background:#182126;border-radius:6px;padding:12px 14px;border-left:5px solid;align-items:start}
-.sample .fc.fix{border-left-color:#f0a35c}.sample .fc.aware{border-left-color:#5aa3b8}.sample .fc.omv{border-left-color:#d8c14a}
+.sample .fc.fix{border-left-color:#f0a35c}.sample .fc.aware{border-left-color:#5aa3b8}.sample .fc.omv{border-left-color:#d8c14a}.fc.walk{border-left-color:#e2574f}.fc.good{border-left-color:#4f8f74}
 .sample .fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
-.sample .fc.fix .fi{background:rgba(240,163,92,.16);color:#f0a35c}.sample .fc.aware .fi{background:rgba(90,163,184,.16);color:#7cc2d6}.sample .fc.omv .fi{background:rgba(216,193,74,.15);color:#e5d36a}
+.sample .fc.fix .fi{background:rgba(240,163,92,.16);color:#f0a35c}.sample .fc.aware .fi{background:rgba(90,163,184,.16);color:#7cc2d6}.sample .fc.omv .fi{background:rgba(216,193,74,.15);color:#e5d36a}.fc.walk .fi{background:rgba(226,87,79,.16);color:#f07a72}.fc.good .fi{background:rgba(79,143,116,.18);color:#7cc7a2}
 .sample .fh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .sample .fh b{font:700 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:#e9eef0}
 .sample .fs{font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:4px 6px;border-radius:3px;color:#111;white-space:nowrap}
-.sample .fc.fix .fs{background:#f0a35c}.sample .fc.aware .fs{background:#7cc2d6}.sample .fc.omv .fs{background:#e5d36a}
+.sample .fc.fix .fs{background:#f0a35c}.sample .fc.aware .fs{background:#7cc2d6}.sample .fc.omv .fs{background:#e5d36a}.fc.walk .fs{background:#f07a72}.fc.good .fs{background:#7cc7a2}
 .sample .fc p{margin:4px 0 0;color:#c9d3d7;font-size:14.5px}
 .sample .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.sample .chips:empty{display:none}
 .sample .chips span{font:500 11.5px/1 var(--mono);background:#1f2a30;border:1px solid #2a363d;border-radius:999px;padding:6px 10px;color:#dfe6e9}
@@ -346,17 +346,17 @@ footer .social a{padding:6px 10px}
 .sample .glance div.g{border-top-color:#4fb67c}.sample .glance div.y{border-top-color:#d8c14a}.sample .glance div.r{border-top-color:#e2574f}
 .sample .glance b{font-size:16px;font-weight:600;color:#e9eef0}
 .sample .glance small{font-size:13px;color:#8d9ca4}
-.sample .sumlist,.sample .aware,.sample .goodl{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.sample .sumlist,.sample ul.aware,.sample .goodl{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .sample .sumlist li{padding-left:16px;position:relative;color:#c7d1d6}
 .sample .sumlist li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:#f0b232}
-.sample .sumlist b,.sample .aware b{color:#e9eef0}
+.sample .sumlist b,.sample ul.aware b{color:#e9eef0}
 .sample .sub{margin:-4px 0 10px;color:#8d9ca4;font-size:14px}
 .sample ol.ask{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:8px}
 .sample ol.ask li{counter-increment:n;background:#182126;border-radius:4px;padding:12px 14px 12px 46px;position:relative;display:grid;gap:4px}
 .sample ol.ask li::before{content:counter(n);position:absolute;left:16px;top:10px;font:800 22px/1 var(--display);color:#f0b232}
 .sample ol.ask b{font:700 18px/1.1 var(--display);text-transform:uppercase;color:#e9eef0}
 .sample ol.ask span{color:#c7d1d6;font-size:14.5px}
-.sample .aware li{background:#182126;border-left:3px solid #e48a3c;border-radius:4px;padding:10px 12px;font-size:14.5px;color:#c7d1d6}
+.sample ul.aware li{background:#182126;border-left:3px solid #e48a3c;border-radius:4px;padding:10px 12px;font-size:14.5px;color:#c7d1d6}
 .sample .goodl li{background:#182126;border-left:3px solid #4fb67c;border-radius:4px;padding:10px 12px 10px 32px;position:relative;font-size:14.5px;color:#c7d1d6}
 .sample .goodl li::before{content:"✓";position:absolute;left:12px;color:#4fb67c;font-weight:700}
 .samplecta{margin:22px 0 0}
@@ -396,7 +396,7 @@ details.more summary{cursor:pointer;font:600 14px/1.2 var(--body);color:var(--mu
       <div>
         <p class="label">OnSite 310S Inc. · Mississauga · North York · All of the GTA</p>
         <h1 style="margin-top:14px">Know the car <em>before</em> you sign.</h1>
-        <p class="lede">A dealer-level inspection, brought to the car. I check the history against the paint on every panel, scan the car's computer modules, test the battery and look for red flags that could stop the car from passing a safety. Same day, you get a report that tells you whether I recommend the car and what to bring up with the dealer.</p>
+        <p class="lede">A dealer-level inspection, brought to the car. I check the history against the paint on every panel, scan the car's computer modules, test the battery and drive the car. Same day, you get a report that tells you whether I recommend the car, any major findings, and what to bring up with the dealer.</p>
         <div class="ctas">
           <a class="btn primary js-book" href="https://book.stripe.com/00waEZ5E0dkM7aIfOW9oc00" rel="noopener">Book now · $200</a>
           <a class="btn" href="#report">See a sample report</a>
@@ -416,8 +416,7 @@ details.more summary{cursor:pointer;font:600 14px/1.2 var(--body);color:var(--mu
           <li><span>Paint thickness on every panel</span><span>µm</span></li>
           <li><span>Full system scan</span><span>scan</span></li>
           <li><span>Battery health and charging test</span><span>SOH</span></li>
-          <li><span>Safety red flags, by MTO category</span><span>MTO</span></li>
-          <li><span>Tire tread and DOT age</span><span>mm / yrs</span></li>
+                    <li><span>Tire tread and DOT age</span><span>mm / yrs</span></li>
           <li><span>Brakes, underbody and leaks</span><span>visual</span></li>
           <li><span>Engine bay, interior and exterior</span><span>visual</span></li>
           <li><span>Test drive</span><span>drive</span></li>
@@ -446,10 +445,10 @@ details.more summary{cursor:pointer;font:600 14px/1.2 var(--body);color:var(--mu
       </div>
 
       <div class="checks four">
-        <article><span class="unit">History</span><h3>History vs. paint</h3><p>I pull the Carfax, then measure the paint on every panel with a digital gauge. Each reading is matched to the accident history. Body filler or a repaint with no claim on file points to damage that was never reported.</p></article>
+        <article><span class="unit">History</span><h3>History vs. paint</h3><p>I pull the Carfax, then measure the paint on every panel with a digital gauge. Each reading is matched to the accident history. Body filler with no claim on file points to damage that was never reported. A repaint with no record is flagged so you can ask why.</p></article>
         <article><span class="unit">Scan</span><h3>Full system scan</h3><p>A full system scan reads the car's computer modules, not only the engine. Active and permanent faults are flagged. Old, stored codes are listed separately so they don't scare you for nothing.</p></article>
         <article><span class="unit">Battery</span><h3>Battery and charging</h3><p>A digital battery tester measures the battery's health, its charge and its cranking power, plus the starter and alternator. A healthy battery that's just flat passes; a worn-out one fails.</p></article>
-        <article><span class="unit">MTO</span><h3>Safety red flags</h3><p>Grooved rotors, a seeping ball joint, an oil leak, a cracked windshield, bald tires: anything I see that could stop the car from passing a safety is flagged under its MTO category, so you know to get it certified before you buy.</p></article>
+        <article><span class="unit">Drive</span><h3>Underbody and test drive</h3><p>I look underneath for leaks, rust and covered-up repairs, check the brakes, suspension and tires, and drive the car. Mechanical problems go in the report as topics for the dealer to fix properly, with itemized invoices, before you buy.</p></article>
       </div>
     </div>
   </section>
@@ -482,7 +481,8 @@ details.more summary{cursor:pointer;font:600 14px/1.2 var(--body);color:var(--mu
             <li>A clear recommendation: recommended, recommended if fixed, or not recommended</li>
             <li>The Carfax matched against paint readings on every panel, to find unreported damage</li>
             <li>A full system scan, and a battery and charging system test</li>
-            <li>Red flags that could stop the car from passing a safety, plus tire tread and age</li>
+            <li>Major findings: accident or body repair the Carfax doesn't explain</li>
+            <li>Brakes, leaks, underbody, tire tread and tire age, and a test drive</li>
             <li>The topics to bring up with the dealer, and what Ontario law says they must disclose</li>
             <li>Photos, the original test printouts, and my opinion as a licensed technician</li>
           </ul>
@@ -524,14 +524,14 @@ details.more summary{cursor:pointer;font:600 14px/1.2 var(--body);color:var(--mu
       </div>
 
       <div class="inrep">
-        <article><span class="unit">01</span><h3>Recommendation</h3><p>Recommended, recommended if fixed, or not recommended, with the reasons. Unreported accident damage is the one thing a negotiation can't fix.</p></article>
-        <article><span class="unit">02</span><h3>Topics to bring up</h3><p>The findings to focus on with the dealer, like a failed battery, old tires or a fault code. How they're handled is between you and the dealer.</p></article>
-        <article><span class="unit">03</span><h3>Could it pass a safety?</h3><p>Red flags I saw that could stop the car from being certified, sorted by MTO category. Not a pass or fail: a heads-up to get it safetied before you buy.</p></article>
+        <article><span class="unit">01</span><h3>Recommendation</h3><p>Recommended, recommended if fixed, or not recommended, with the reasons. Not recommended is for accident or body repair the vehicle history doesn't explain.</p></article>
+        <article><span class="unit">02</span><h3>Major findings</h3><p>Body filler or structural repair with no matching accident or repair on record. Read these before you decide.</p></article>
+        <article><span class="unit">03</span><h3>Topics to bring up</h3><p>Mechanical findings to focus on with the dealer, like a failed battery, worn tires or a fault code. Give them the chance to fix it properly, and ask for itemized invoices.</p></article>
         <article><span class="unit">04</span><h3>Your rights</h3><p>What an Ontario dealer must disclose in writing on the bill of sale, matched to what I found, and when you can cancel within 90 days.</p></article>
         <article><span class="unit">05</span><h3>Paint vs. Carfax</h3><p>Every panel's reading on a diagram of the car, explained in plain ranges from thin factory paint to body filler, and matched to the accident history.</p></article>
         <article><span class="unit">06</span><h3>Service history</h3><p>Every Carfax service record, with gaps, missing major services and big repairs like an engine or transmission job pointed out.</p></article>
         <article><span class="unit">07</span><h3>Scan, battery, tires</h3><p>Active and permanent fault codes first, battery health and charging, and tread depth with each tire's exact age.</p></article>
-        <article><span class="unit">08</span><h3>Photos and originals</h3><p>A swipeable photo gallery, the original Carfax and test printouts, and a link you can open on any phone.</p></article>
+        <article><span class="unit">08</span><h3>Know before you buy</h3><p>Things to be cautious about, like repainted panels, plus what checked out well, so you get the full picture.</p></article>
       </div>
 
       <h3 class="samph">Sample report</h3>
@@ -547,13 +547,13 @@ details.more summary{cursor:pointer;font:600 14px/1.2 var(--body);color:var(--mu
           </div>
 
           <div class="sv no"><span class="k">Our recommendation</span><div class="svl"><i>✕</i>Not recommended</div>
-            <p>Unreported body damage is the one thing a negotiation can't fix. The damage is done, and it was repaired off the record: there's no way to know what was damaged underneath, what was replaced or who did the work.</p>
+            <p>We found accident or body repair that the vehicle history doesn't explain. See "Major findings" below.</p>
             <ul><li>Body filler on the left rear quarter panel, and none of it is on the Carfax.</li></ul></div>
 
           <div>
             <h4>At a glance</h4>
             <div class="glance">
-              <div class="r"><span class="k">Accidents vs. paint</span><b>1 unreported repair</b><small>13 panels measured</small></div>
+              <div class="r"><span class="k">Accidents vs. paint</span><b>2 unreported repairs</b><small>13 panels measured</small></div>
               <div class="y"><span class="k">Service history</span><b>2 concerns</b><small>6 records on the Carfax</small></div>
               <div class="g"><span class="k">Fault codes</span><b>None active</b><small>2 stored (low priority)</small></div>
               <div class="r"><span class="k">Battery</span><b>Failed</b><small>41% health · 290 / 600 CCA</small></div>
@@ -563,31 +563,39 @@ details.more summary{cursor:pointer;font:600 14px/1.2 var(--body);color:var(--mu
           </div>
 
           <div>
+            <h4>Major findings</h4>
+            <p class="sub">Accident or body repair that isn't explained by the Carfax or repair records. Read these before you decide.</p>
+            <div class="fcards"><div class="fc walk"><div class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l2-5c.5-1.3 1.6-2 3-2h8c1.4 0 2.5.7 3 2l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/><path d="M6 8l1.5-3h9L18 8"/></svg></div><div><div class="fh"><b>Unreported body filler</b><span class="fs">Major</span></div><p>Body filler under the paint on the left rear quarter panel. None of it is on the Carfax.</p><div class="chips"><span>Left rear quarter · 1,500 µm</span></div></div></div></div>
+          </div>
+
+          <div>
             <h4>Topics to bring up in negotiation</h4>
-            <p class="sub">Focus on these findings with the dealer. How each one is handled is up to you and the dealer.</p>
+            <p class="sub">Focus on these findings when you talk to the dealer. Mechanical issues can usually be fixed: give the dealer the chance to repair them properly, and ask for itemized invoices for any work done before you buy.</p>
             <div class="fcards">
               <div class="fc fix"><div class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h3v2M14 7V5h3v2M7 13h4M15 11v4M13 13h4"/></svg></div><div><div class="fh"><b>Battery failed</b><span class="fs">Bring up</span></div><p>Battery health is 41%. A battery this worn won't hold up through an Ontario winter.</p><div class="chips"><span>Health 41%</span><span>Charge 92%</span><span>290 / 600 CCA</span></div></div></div>
-              <div class="fc fix"><div class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg></div><div><div class="fh"><b>Tires</b><span class="fs">Bring up</span></div><p>Rear left at 1.8 mm, under Ontario's 2 mm minimum. All four are 9 years old.</p><div class="chips"><span>Rear left · 1.8 mm · DOT 1717</span><span>Safety concern · MTO Section 9</span></div></div></div>
+              <div class="fc fix"><div class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg></div><div><div class="fh"><b>Tires</b><span class="fs">Bring up</span></div><p>Rear left at 1.8 mm, under Ontario's 2 mm minimum. All four are 9 years old.</p><div class="chips"><span>Rear left · 1.8 mm · DOT 1717</span><span>Under 2 mm</span></div></div></div>
               <div class="fc fix"><div class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/></svg></div><div><div class="fh"><b>Maintenance not on record</b><span class="fs">Bring up</span></div><p>At 118,400 km, the Carfax doesn't list transfer case or rear differential fluid.</p><div class="chips"><span>No record: transfer case</span><span>No record: rear differential</span></div></div></div>
             </div>
           </div>
 
+          
+
+          
+
           <div>
             <h4>Know before you buy</h4>
-            <div class="fcards"><div class="fc aware"><div class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l2-5c.5-1.3 1.6-2 3-2h8c1.4 0 2.5.7 3 2l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/><path d="M6 8l1.5-3h9L18 8"/></svg></div><div><div class="fh"><b>Unreported body filler</b><span class="fs">Know</span></div><p>Body filler under the paint on the left rear quarter panel. None of it is on the Carfax.</p><div class="chips"><span>Left rear quarter · 1,500 µm</span></div></div></div></div>
+            <div class="fcards"><div class="fc aware"><div class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></div><div><div class="fh"><b>Repainted front bumper</b><span class="fs">Be cautious</span></div><p>Repainted with no matching accident or repair on the Carfax. This isn't normal for factory paint, so ask the dealer what was repainted and why, and for the repair invoice.</p><div class="chips"><span>Front bumper · 260 µm</span></div></div></div></div>
           </div>
 
           <div>
-            <h4>Could it pass a safety?</h4>
-            <p class="sub">Red flags I saw that could stop this car from being certified. One item can be enough to fail a safety.</p>
-            <div class="sflags"><div class="sfl"><div class="sfi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M5 6.5A9.5 9.5 0 0 0 4 17"/></svg></div><div><div class="fh"><b>Brakes</b><span class="fs">MTO Section 3</span></div><p>Deep grooves on the front rotors.</p></div></div><div class="sfl"><div class="sfi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg></div><div><div class="fh"><b>Tires &amp; wheels</b><span class="fs">MTO Section 9</span></div><p>Rear left tread 1.8 mm, under the 2 mm minimum.</p></div></div></div>
-            <p class="chart-cap">Not a safety inspection: findings that tell you to get the car certified before you buy.</div>
+            <h4>The good</h4>
+            <div class="fcards"><div class="fc good"><div class="fi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></div><div><div class="fh"><b>Checked out well</b><span class="fs">Good</span></div><p>No active fault codes, the engine and transmission ran smoothly on the test drive, and there were no leaks underneath.</p></div></div></div>
           </div>
 
           <div>
             <h4>Paint vs. Carfax</h4>
-            <div class="pscale"><div class="pdots"><i style="left:39.3%;bottom:0px;background:#4f8f74"></i><i style="left:37.3%;bottom:11px;background:#4f8f74"></i><i style="left:40.3%;bottom:22px;background:#4f8f74"></i><i style="left:38.3%;bottom:0px;background:#4f8f74"></i><i style="left:41.3%;bottom:11px;background:#4f8f74"></i><i style="left:39.7%;bottom:22px;background:#4f8f74"></i><i style="left:42.0%;bottom:0px;background:#4f8f74"></i><i style="left:39.0%;bottom:11px;background:#4f8f74"></i><i style="left:40.7%;bottom:22px;background:#4f8f74"></i><i style="left:38.0%;bottom:0px;background:#4f8f74"></i><i style="left:40.0%;bottom:11px;background:#4f8f74"></i><i style="left:38.7%;bottom:22px;background:#4f8f74"></i><i style="left:100.0%;bottom:0;background:#e2574f"></i></div><div class="pbar"><span style="background:#8f7fe0"></span><span style="background:#5aa3b8"></span><span style="background:#4f8f74"></span><span style="background:#6f8a5a"></span><span style="background:#e48a3c"></span><span style="background:#e2574f"></span></div><div class="pnames"><span>Very thin<em>&lt;80 µm</em></span><span>Thin factory<em>80–100 µm</em></span><span>Factory<em>100–150 µm</em></span><span>Thick factory<em>150–200 µm</em></span><span>Repainted<em>200–350 µm</em></span><span>Body filler<em>350+ µm</em></span></div></div>
-            <p class="chart-cap">Each dot is one panel. Twelve panels read as factory paint. The left rear quarter reads 1,500 µm: body filler, with no claim on the Carfax.</p>
+            <div class="pscale"><div class="pdots"><i style="left:39.3%;bottom:0px;background:#4f8f74"></i><i style="left:37.3%;bottom:11px;background:#4f8f74"></i><i style="left:40.3%;bottom:22px;background:#4f8f74"></i><i style="left:38.3%;bottom:0px;background:#4f8f74"></i><i style="left:41.3%;bottom:11px;background:#4f8f74"></i><i style="left:39.7%;bottom:22px;background:#4f8f74"></i><i style="left:42.0%;bottom:0px;background:#4f8f74"></i><i style="left:39.0%;bottom:11px;background:#4f8f74"></i><i style="left:40.7%;bottom:22px;background:#4f8f74"></i><i style="left:38.0%;bottom:0px;background:#4f8f74"></i><i style="left:40.0%;bottom:11px;background:#4f8f74"></i><i style="left:73.3%;bottom:0;background:#e48a3c"></i><i style="left:100.0%;bottom:0;background:#e2574f"></i></div><div class="pbar"><span style="background:#8f7fe0"></span><span style="background:#5aa3b8"></span><span style="background:#4f8f74"></span><span style="background:#6f8a5a"></span><span style="background:#e48a3c"></span><span style="background:#e2574f"></span></div><div class="pnames"><span>Very thin<em>&lt;80 µm</em></span><span>Thin factory<em>80–100 µm</em></span><span>Factory<em>100–150 µm</em></span><span>Thick factory<em>150–200 µm</em></span><span>Repainted<em>200–350 µm</em></span><span>Body filler<em>350+ µm</em></span></div></div>
+            <p class="chart-cap">Each dot is one panel. Eleven panels read as factory paint. The front bumper reads 260 µm: repainted. The left rear quarter reads 1,500 µm: body filler. Neither is on the Carfax.</p>
           </div>
 
           <div>
@@ -768,17 +776,6 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
   try{navigator.clipboard.writeText(t).then(done,()=>sel(b))}catch(e){sel(b)}
 }));
 function sel(b){const n=b.previousElementSibling;const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
-
-/* ---- visit alerts (Telegram, via Netlify Function) ---- */
-function ping(e){try{const body=JSON.stringify({e,path:location.pathname+location.hash,ref:document.referrer});
-  if(navigator.sendBeacon){navigator.sendBeacon('/.netlify/functions/visit',new Blob([body],{type:'application/json'}))}else{fetch('/.netlify/functions/visit',{method:'POST',body,keepalive:true}).catch(()=>{})}}catch(err){}}
-const once=(k,fn)=>{try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(err){}fn()};
-if(/onsite310s\.ca|netlify\.app/.test(location.hostname)){
-  once('os-view',()=>ping('view'));
-  document.querySelectorAll('.js-wa').forEach(a=>a.addEventListener('click',()=>once('os-wa',()=>ping('wa'))));
-  const pb=document.getElementById('payBtn');
-  document.querySelectorAll('.js-book').forEach(a=>a.addEventListener('click',()=>once('os-pay',()=>ping('pay'))));
-}
 
 const payBtn=document.getElementById('payBtn');
 if(!STRIPE_PAYMENT_LINK.includes('REPLACE'))document.querySelectorAll('.js-book').forEach(a=>a.href=STRIPE_PAYMENT_LINK);
