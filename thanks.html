@@ -123,7 +123,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
       <a href="/#audit">The audit</a>
       <a href="/#report">Sample report</a>
       <a href="/#faq">FAQ</a>
-      <a class="wa-btn" href="https://wa.me/16475003107?text=Hi%20Nigel%2C%20I%20just%20booked%20an%20inspection.%20My%20name%20is%20%20and%20the%20car%20is%20" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="wa-btn" href="https://wa.me/16475003107?text=Hi%20Nigel%2C%20I%20just%20booked%20an%20inspection.%20" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </div>
 </header>
@@ -132,15 +132,15 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
     <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <p class="eyebrow">Payment received · Welcome aboard</p>
     <h1>Thank you. <em>You're booked.</em></h1>
-    <p class="big">Please message me on WhatsApp now with your name and the car. I'll confirm whether it's today or tomorrow, and the time, with you and the seller.</p>
+    <p class="big">I have your booking details<span class="js-refline"></span>. I'll message you on WhatsApp to confirm whether it's today or tomorrow, and the time, with you and the seller. There's nothing else you need to send.</p>
     <div class="acts">
-      <a class="btn wa" href="https://wa.me/16475003107?text=Hi%20Nigel%2C%20I%20just%20booked%20an%20inspection.%20My%20name%20is%20%20and%20the%20car%20is%20" target="_blank" rel="noopener">Message me on WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn wa" href="https://wa.me/16475003107?text=Hi%20Nigel%2C%20I%20just%20booked%20an%20inspection.%20" target="_blank" rel="noopener">Questions? WhatsApp me <span class="arr" aria-hidden="true">→</span></a>
       <span class="or">Or call <a href="tel:+16475003107">(647) 500-3107</a></span>
     </div>
     <section class="next" aria-label="What happens next">
       <h2>What happens next</h2>
       <ol>
-        <li>Send me your name, the car, and the seller's contact or listing link.</li>
+        <li>I review the car, the listing and your Carfax if you sent one.</li>
         <li>I set the time with you and the seller.</li>
         <li>You don't need to be at the car.</li>
         <li>Your report comes the same day as the inspection.</li>
@@ -156,5 +156,6 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
     <span>Red Seal 310S Licensed Automotive Technician · <a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy</a></span>
   </div>
 </footer>
+<script>try{var r=sessionStorage.getItem('os_ref');if(r&&/^OS-[0-9A-Z-]+$/.test(r)){document.querySelectorAll('.js-refline').forEach(function(e){e.textContent=' (booking '+r+')'})}}catch(e){}</script>
 </body>
 </html>
