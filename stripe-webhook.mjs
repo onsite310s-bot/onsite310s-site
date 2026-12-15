@@ -27,7 +27,7 @@ export default async (req) => {
   try { ev = JSON.parse(body); } catch (e) { return new Response('bad request', { status: 400 }); }
   const s = (ev.data && ev.data.object) || {};
   const paid = (ev.type === 'checkout.session.completed' && s.payment_status === 'paid') || ev.type === 'checkout.session.async_payment_succeeded';
-  if (!paid || !token || !chat) return new Response('ok');
+  if (!paid) return new Response('ok');
 
   const c = s.customer_details || {};
   const amt = typeof s.amount_total === 'number' ? '$' + (s.amount_total / 100).toFixed(2) : '';
@@ -39,6 +39,11 @@ export default async (req) => {
     checked === true ? '' : '⚠️ Couldn\'t confirm this came from Stripe. Check the Stripe app before you go.'
   ].filter(Boolean).join('\n');
 
+  // Mark the booking paid in the report app's bookings list. The report server checks with Stripe itself.
+  if (s.client_reference_id && s.id) {
+    await fetch('https://reports.onsite310s.workers.dev/booking-paid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: s.client_reference_id, session: s.id }) }).catch(() => {});
+  }
+  if (!token || !chat) return new Response('ok');
   await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

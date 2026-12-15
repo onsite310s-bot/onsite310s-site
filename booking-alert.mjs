@@ -64,7 +64,7 @@ export default async (req) => {
     files ? `📎 ${files} file${files > 1 ? 's' : ''} (Carfax/photos) in your email` : '',
     '',
     `<pre>${esc(box)}</pre>`,
-    'Tap the box to copy it, then use "Paste booking" in the report app.'
+    'It\'s also in the report app under New bookings. Or tap the box to copy it and use "Paste booking".'
   ].filter((l, i, a) => l !== '' || (i > 0 && a[i - 1] !== ''));
 
   const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {

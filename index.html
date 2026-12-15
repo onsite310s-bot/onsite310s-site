@@ -814,6 +814,7 @@ footer .social a:hover{background:rgba(255,255,255,.06)}
 <script>
 /* ===== YOUR DETAILS ===== */
 const STRIPE_PAYMENT_LINK = "https://book.stripe.com/aFa4gB9Ug0y02Us1Y69oc02";
+const REPORT_SERVER = "https://reports.onsite310s.workers.dev"; // Nigel's report app server: bookings and the Carfax go straight into the app
 const BOOKING_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvIDIoO6a7q_4Z3nv1kU_eox7PQIa1ypr_F6-ZUFjpRw0UJsw8gn_ntr0fWlGrzouyzA/exec"; // Google Apps Script web app (booking-script.gs)
 const PHONE = "(647) 500-3107";            // Rogers voice line, calls only
 const WHATSAPP = "16475003107";                       // WhatsApp number with country code, digits only, e.g. "16475551234"
@@ -870,11 +871,14 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
     const ref=makeRef();
     const data={ref,pay};
     KEYS.forEach(k=>data[k]=String(fd.get(k)||'').trim());
+    let toApp=null;
     busy(true); say(files.length?'Sending your details and files…':'Sending your details…',true);
     alertNigel(Object.assign({files:files.length},data));
     try{
       data.files=await Promise.all(files.map(async f=>({name:f.name,type:f.type,data:await readB64(f)})));
-      const r=await fetch(BOOKING_SCRIPT_URL,{method:'POST',body:JSON.stringify(data)});
+      const body=JSON.stringify(data);
+      toApp=fetch(REPORT_SERVER+'/booking',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:body.length<60000}).then(x=>x.ok,()=>false);
+      const r=await fetch(BOOKING_SCRIPT_URL,{method:'POST',body});
       let out={}; try{out=await r.json()}catch(_){}
       if(out.ok===false) throw new Error(out.error||'');
     }catch(err){
@@ -882,6 +886,8 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
       say((err&&err.message&&err.message.length<160&&!/fetch|network|load/i.test(err.message)?err.message+' ':'Your booking didn\'t go through. ')+'Please try again, or message me on WhatsApp.');
       return;
     }
+    // give the copy for the report app a few seconds to finish (it carries the Carfax) before leaving the page
+    if(toApp) await Promise.race([toApp,new Promise(z=>setTimeout(z,files.length?15000:4000))]);
     try{sessionStorage.setItem('os_ref',ref);localStorage.removeItem(DRAFT)}catch(_){}
     if(pay==='card'){
       say('Details sent. Taking you to secure checkout…',true);
