@@ -49,5 +49,8 @@ export default async (req) => {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: chat, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true })
   });
-  return new Response(r.ok ? 'ok' : 'telegram error', { status: r.ok ? 200 : 502 });
+  if (r.ok) return new Response('ok');
+  let why = '';
+  try { why = (await r.json()).description || ''; } catch (e) {}
+  return new Response('telegram error: ' + why, { status: 502 });
 };
