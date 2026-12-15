@@ -350,6 +350,12 @@ footer .social a:hover{background:rgba(255,255,255,.06)}
 .bf-msg{margin:0;font-size:14.5px;color:var(--bad)}
 .bf-msg.ok{color:var(--ok)}
 .paybtns button[disabled]{opacity:.6;cursor:progress}
+.bf-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.bf-seg label{display:block;position:relative;cursor:pointer}
+.bf-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.bf-seg span{display:block;text-align:center;padding:10px 8px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--muted);transition:background .2s,color .2s}
+.bf-seg input:checked+span{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(14,15,18,.08),0 4px 12px -6px rgba(14,15,18,.25)}
+.bf-seg input:focus-visible+span{outline:2px solid var(--signal);outline-offset:1px}
 [hidden]{display:none!important}
 .bf-more{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:0 16px}
 .bf-more summary{cursor:pointer;list-style:none;padding:14px 0;font-size:14.5px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -696,6 +702,10 @@ footer .social a:hover{background:rgba(255,255,255,.06)}
           <div class="bf-sec"><span class="label">The car</span>
             <label>Listing link, or year, make and model<input name="car" required placeholder="Paste the listing link"></label>
             <label>Where is the car?<input name="location" required placeholder="Dealer name or address"></label>
+            <div class="bf-seg" role="radiogroup" aria-label="Who is selling it">
+              <label><input type="radio" name="sellerType" value="dealer"><span>Dealer</span></label>
+              <label><input type="radio" name="sellerType" value="private"><span>Private seller</span></label>
+            </div>
             <div class="bf-row">
               <label>Salesperson or seller<input name="seller" required placeholder="Name"></label>
               <label>Their phone<input name="sellerPhone" type="tel" inputmode="tel" required></label>
@@ -838,6 +848,13 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
   const busy=on=>btns.forEach(b=>b.disabled=on);
   const readB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(f)});
   const makeRef=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=a[Math.floor(Math.random()*a.length)];return 'OS-'+p(d.getMonth()+1)+p(d.getDate())+'-'+r};
+  const KEYS=['name','phone','email','car','location','sellerType','price','seller','sellerPhone','when','notes','company'];
+  /* keep a half-filled form if the customer leaves to copy the listing link, for up to 3 days */
+  const DRAFT='os_booking_draft';
+  const saveDraft=()=>{try{const o={t:Date.now()};KEYS.forEach(k=>{if(k==='company')return;const el=form.elements[k];const val=el?(el.value||''):'';if(val)o[k]=String(val).slice(0,2000)});localStorage.setItem(DRAFT,JSON.stringify(o))}catch(_){}};
+  try{const o=JSON.parse(localStorage.getItem(DRAFT)||'null');if(o&&Date.now()-o.t<3*864e5){KEYS.forEach(k=>{const el=form.elements[k];if(!el||!o[k])return;if(el instanceof RadioNodeList||el.length&&el[0]&&el[0].type==='radio'){[...el].forEach(r=>r.checked=r.value===o[k])}else if(!el.value)el.value=o[k]});if(o.when||o.notes||o.price)form.querySelector('.bf-more').open=true}else if(o)localStorage.removeItem(DRAFT)}catch(_){}
+  form.addEventListener('change',saveDraft);
+  let dt;form.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(saveDraft,400)});
   const alertNigel=data=>{try{fetch('/.netlify/functions/booking-alert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).catch(()=>{})}catch(_){}};
   form.addEventListener('input',e=>e.target.classList.remove('bad'));
   form.addEventListener('submit',async e=>{
@@ -852,7 +869,7 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
     if(files.reduce((t,f)=>t+f.size,0)>MAX){say('Those files are over 15 MB together. Please attach a smaller copy, or send it on WhatsApp after booking.');return}
     const ref=makeRef();
     const data={ref,pay};
-    ['name','phone','email','car','location','price','seller','sellerPhone','when','notes','company'].forEach(k=>data[k]=String(fd.get(k)||'').trim());
+    KEYS.forEach(k=>data[k]=String(fd.get(k)||'').trim());
     busy(true); say(files.length?'Sending your details and files…':'Sending your details…',true);
     alertNigel(Object.assign({files:files.length},data));
     try{
@@ -865,7 +882,7 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
       say((err&&err.message&&err.message.length<160&&!/fetch|network|load/i.test(err.message)?err.message+' ':'Your booking didn\'t go through. ')+'Please try again, or message me on WhatsApp.');
       return;
     }
-    try{sessionStorage.setItem('os_ref',ref)}catch(_){}
+    try{sessionStorage.setItem('os_ref',ref);localStorage.removeItem(DRAFT)}catch(_){}
     if(pay==='card'){
       say('Details sent. Taking you to secure checkout…',true);
       location.href=STRIPE_PAYMENT_LINK+'?prefilled_email='+encodeURIComponent(data.email)+'&client_reference_id='+encodeURIComponent(ref);

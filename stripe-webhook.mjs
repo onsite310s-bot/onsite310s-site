@@ -1,8 +1,8 @@
 // Stripe calls this when a card checkout is paid (webhook already set up in Stripe:
 // checkout.session.completed and checkout.session.async_payment_succeeded).
 // Sends Nigel a "Paid" Telegram message, matched to the booking number from the form.
-// Optional: add STRIPE_WEBHOOK_SECRET (whsec_..., from Stripe > Developers > Webhooks) in Netlify
-// so only real Stripe messages are accepted.
+// STRIPE_WEBHOOK_SECRET (whsec_..., Stripe > Developers > Webhooks) in Netlify lets it confirm the
+// message really came from Stripe. If that check fails, the alert still comes, with a warning.
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 const esc = s => String(s ?? '').slice(0, 300).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -20,7 +20,8 @@ export default async (req) => {
   if (req.method !== 'POST') return new Response('ok');
   const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat, STRIPE_WEBHOOK_SECRET: secret } = process.env;
   const body = await req.text();
-  if (secret && !verified(body, req.headers.get('stripe-signature'), secret)) return new Response('bad signature', { status: 400 });
+  // If the check fails (for example the saved secret is out of date), still alert, but say so.
+  const checked = secret ? verified(body, req.headers.get('stripe-signature'), secret) : null;
 
   let ev = {};
   try { ev = JSON.parse(body); } catch (e) { return new Response('bad request', { status: 400 }); }
@@ -35,7 +36,7 @@ export default async (req) => {
     c.name ? `👤 ${esc(c.name)}` : '',
     c.email ? `✉️ ${esc(c.email)}` : '',
     s.client_reference_id ? 'Car details are in the booking alert above.' : 'Paid without the booking form. Message them for the car details.',
-    secret ? '' : '(Stripe check not set up yet: confirm in the Stripe app.)'
+    checked === true ? '' : '⚠️ Couldn\'t confirm this came from Stripe. Check the Stripe app before you go.'
   ].filter(Boolean).join('\n');
 
   await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
