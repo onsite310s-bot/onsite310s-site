@@ -393,6 +393,28 @@ footer .social a:hover{background:rgba(255,255,255,.06)}
 .cm b.ok{background:rgba(79,182,124,.15);color:#7cd3a2}.cm b.warn{background:rgba(228,138,60,.15);color:#f0a35c}.cm b.bad{background:rgba(226,87,79,.15);color:#f07a72}
 .cm small{grid-column:1/-1;color:#9ca1aa;font-size:14px}
 .mini-foot{margin:6px 0 0;font:500 12px/1.5 var(--mono);color:#9ca1aa}
+.mini-verdict{margin:0;color:#c4c7cc;font-size:15.5px;border-left:3px solid #e48a3c;padding:2px 0 2px 12px}
+.mini-ph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mph{all:unset;cursor:zoom-in;display:grid;gap:6px;border-radius:14px;overflow:hidden;background:#16191d;border:1px solid #24272d;transition:transform .3s var(--ease),border-color .3s}
+.mph:hover,.mph:focus-visible{transform:translateY(-2px);border-color:#e7cb8e}
+.mph:focus-visible{outline:2px solid #e7cb8e;outline-offset:2px}
+.mph svg{display:block;width:100%;height:auto}
+.mph span{font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c4c7cc;padding:0 12px 12px}
+.mini-note{margin:-4px 0 0;font:500 12px/1.5 var(--mono);color:#9ca1aa}
+.nl .tag{display:inline-block}
+.cm .cmv{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.cm .cmv div{background:#1d2126;border-radius:10px;padding:9px 11px;color:#d7d9dd;font-size:14px;line-height:1.4}
+.cm .cmv i{display:block;font:500 10.5px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#9ca1aa;margin-bottom:6px}
+.mphv{border:0;padding:0;background:#0b0c0e;color:#e9e6df;max-width:min(920px,96vw);width:96vw;border-radius:18px;overflow:hidden}
+.mphv::backdrop{background:rgba(0,0,0,.82)}
+.mphi svg{display:block;width:100%;height:auto}
+.mphc{margin:0;padding:12px 16px 16px;font-size:15px}
+.mphx{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:18px;cursor:pointer}
+@media (max-width:620px){
+  .mini-ph{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4px;padding:0 4px 4px}
+  .mph{scroll-snap-align:start}
+  .cm .cmv{grid-template-columns:1fr}
+}
 @media (max-width:560px){.bf-row{grid-template-columns:1fr}}
 /* floating WhatsApp (desktop) and bottom dock (phone) */
 .wa-float{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;place-items:center;width:58px;height:58px;background:#1f8f4e;color:#fff;text-decoration:none;font-size:0;border-radius:50%;box-shadow:0 18px 38px -14px rgba(0,0,0,.55);transition:transform .5s var(--ease)}
@@ -652,22 +674,48 @@ footer .social a:hover{background:rgba(255,255,255,.06)}
       </div>
 
       <h3 class="samph">Sample report</h3>
-      <article class="mini" aria-label="Part of a sample report">
-        <div class="mini-top"><span>2018 Kia Sorento EX AWD · 118,400 km</span><b class="mini-v">Recommended if fixed</b></div>
+      <article class="mini" aria-label="Sample report">
+        <div class="mini-top"><span>2018 Kia Sorento EX AWD · 118,400 km · Dealer sale</span><b class="mini-v">! Recommended if fixed</b></div>
+        <p class="mini-verdict">Everything found can be addressed. I recommend this car if the dealer takes care of the 3 items below, with a safety certificate and an extended warranty.</p>
+
+        <div class="mini-ph" aria-label="Photos">
+          <button type="button" class="mph" data-cap="Battery test: 38% health. Replace.">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Battery tester screen showing 38 percent health and Replace battery"><rect width="320" height="220" fill="#1b1e22"/><rect x="58" y="26" width="204" height="168" rx="18" fill="#2a2e34"/><rect x="78" y="44" width="164" height="104" rx="6" fill="#c9d6b8"/><text x="160" y="70" text-anchor="middle" font-family="monospace" font-size="13" fill="#20261c">BATTERY TEST</text><text x="160" y="104" text-anchor="middle" font-family="monospace" font-size="30" font-weight="700" fill="#20261c">SOH 38%</text><rect x="96" y="116" width="128" height="22" rx="3" fill="#20261c"/><text x="160" y="132" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#c9d6b8">REPLACE BATTERY</text><circle cx="120" cy="170" r="9" fill="#3b4047"/><circle cx="160" cy="170" r="9" fill="#e2574f"/><circle cx="200" cy="170" r="9" fill="#3b4047"/><text x="310" y="212" text-anchor="end" font-family="sans-serif" font-size="10" fill="#7d838c">Sample photo</text></svg>
+            <span>Battery</span>
+          </button>
+          <button type="button" class="mph" data-cap="Driver's heated seat: switch lights up, seat stays cold on all settings.">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Driver's seat with heated seat switch on but no heat"><rect width="320" height="220" fill="#1b1e22"/><path d="M96 40c0-10 8-16 18-16h44c10 0 18 6 18 16l-6 92h-68z" fill="#3a3530"/><rect x="104" y="30" width="58" height="24" rx="10" fill="#45403a"/><path d="M84 132h104c10 0 16 8 14 18l-6 28H76l-6-28c-2-10 4-18 14-18z" fill="#45403a"/><g stroke="#5d7f96" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"><path d="M114 70q6 8 0 16t0 16"/><path d="M134 70q6 8 0 16t0 16"/><path d="M154 70q6 8 0 16t0 16"/></g><text x="134" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#8fb4cc">NO HEAT</text><rect x="222" y="70" width="70" height="70" rx="12" fill="#2a2e34"/><path d="M243 112q5-7 0-14t0-14M257 112q5-7 0-14t0-14M271 112q5-7 0-14t0-14" stroke="#f0a35c" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#f0a35c"><circle cx="246" cy="128" r="3"/><circle cx="257" cy="128" r="3"/><circle cx="268" cy="128" r="3"/></g><text x="257" y="160" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9ca1aa">Switch on</text><text x="310" y="212" text-anchor="end" font-family="sans-serif" font-size="10" fill="#7d838c">Sample photo</text></svg>
+            <span>Heated seat</span>
+          </button>
+          <button type="button" class="mph" data-cap="Paint meter on the right rear door: 241 µm. The other panels read 104 to 121 µm.">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Paint meter reading 241 microns on the right rear door"><rect width="320" height="220" fill="#1b1e22"/><path d="M30 60h200l40 30v86H30z" fill="#6e7a86"/><path d="M30 60h200l40 30v86H30z" fill="none" stroke="#56606a" stroke-width="3"/><rect x="120" y="104" width="34" height="8" rx="4" fill="#3b434b"/><rect x="170" y="128" width="108" height="66" rx="12" fill="#22262b" stroke="#3b4047" stroke-width="2"/><rect x="180" y="138" width="88" height="34" rx="4" fill="#c9d6b8"/><text x="224" y="162" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#20261c">241µm</text><text x="224" y="186" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#9ca1aa">Repaint</text><text x="40" y="82" font-family="sans-serif" font-size="12" font-weight="700" fill="#e9eef0">Right rear door</text><text x="310" y="212" text-anchor="end" font-family="sans-serif" font-size="10" fill="#7d838c">Sample photo</text></svg>
+            <span>Repainted door</span>
+          </button>
+        </div>
+        <p class="mini-note">Real reports use my photos from your inspection. Tap a photo to see it full size.</p>
+
         <h4>Your negotiation <em>list</em></h4>
         <p class="mini-sub">Bring this to the dealer. Go top to bottom, and get every answer in writing before you sign.</p>
         <ol class="nl">
-          <li><b>Battery failed</b><span>Health 41%. It won't hold up through an Ontario winter.</span><i class="tag fix">Ask to fix</i><q>"The battery failed its test. Please replace it before delivery and put it on the bill of sale."</q></li>
-          <li><b>Repainted front bumper</b><span>No accident on the Carfax explains it.</span><i class="tag ask">Get it in writing</i><q>"The bumper was repainted. What happened, and can you show me the repair invoice?"</q></li>
-          <li><b>Torn driver's seat</b><span>The bolster is torn.</span><i class="tag off">Ask for money off</i><q>"The driver's seat is torn. I'd like that reflected in the price."</q></li>
+          <li><b>Battery is worn out</b><span>It has 38% of its original strength left. It may not start the car on a cold morning, and weak batteries can set off other warning lights.</span><i class="tag fix">Ask to fix</i><q>"Your battery tested below spec. Before I sign, I need a new battery installed and the test printout showing it passes."</q></li>
+          <li><b>Driver's heated seat doesn't work</b><span>The switch lights up, but the seat stays cold on every setting. The passenger seat heats normally.</span><i class="tag fix">Ask to fix</i><q>"The driver's heated seat isn't working. Please repair it before delivery and put it on the bill of sale."</q></li>
+          <li><b>Right rear door repainted, not on the Carfax</b><span>The door reads 241 µm. Every other panel reads factory paint, 104 to 121 µm. The Carfax shows no damage on this side.</span><i class="tag ask">Get it in writing</i><q>"The paint readings show repair work that isn't on the Carfax. What was damaged, what was replaced, and who did the work?"</q></li>
         </ol>
+
         <h4>Does the Carfax <em>match?</em></h4>
         <ul class="cm">
-          <li><span>2021 · Rear collision, $2,140</span><b class="ok">Matches</b><small>The rear bumper and trunk lid were repainted, as the Carfax says.</small></li>
-          <li><span>Front bumper · repainted</span><b class="warn">Not on Carfax</b><small>Bumpers are often repainted for stone chips, but ask. It's number 2 on your list.</small></li>
+          <li><span>Right rear door</span><b class="warn">⚠ Not on Carfax</b><div class="cmv"><div><i>Carfax says</i>Nothing reported for this area.</div><div><i>I found</i>Repaint, 241 µm. About twice the factory paint.</div></div><small>Repainted with no record. It could be cosmetic or a hidden repair. Ask why it was painted. It's number 3 on your list.</small></li>
+          <li><span>Odometer</span><b class="ok">✓ Matches</b><div class="cmv"><div><i>Carfax says</i>Last reported 112,960 km.</div><div><i>I found</i>Car shows 118,400 km.</div></div><small>The distance adds up.</small></li>
         </ul>
-        <p class="mini-foot">Your real report also has the full scan and battery test in plain words, tires, photos, and the original Carfax and printouts.</p>
+
+        <h4>Battery and scan, <em>in plain words</em></h4>
+        <ul class="cm">
+          <li><span>Battery test</span><b class="bad">Replace</b><small>It has 38% of its original strength left. The alternator charges at 14.2 V, which is normal, so it's the battery, not the charging system.</small></li>
+          <li><span>Computer scan</span><b class="ok">✓ No active faults</b><small>Two old lost-contact codes were stored. They're likely from the weak battery, not a real problem.</small></li>
+        </ul>
+        <p class="mini-foot">Your real report also has the paint reading for every panel, tire tread and DOT age, the full scan, and the original Carfax and printouts.</p>
       </article>
+      <dialog class="mphv" aria-label="Photo"><button type="button" class="mphx" aria-label="Close">✕</button><div class="mphi"></div><p class="mphc"></p></dialog>
     </div>
   </section>
 
@@ -1012,5 +1060,15 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
 })();
 </script>
 
+<script>
+/* sample report photos: tap to see full size */
+(function(){
+  var dlg=document.querySelector('.mphv');if(!dlg||!dlg.showModal)return;
+  var box=dlg.querySelector('.mphi'),cap=dlg.querySelector('.mphc');
+  document.querySelectorAll('.mph').forEach(function(b){b.addEventListener('click',function(){box.innerHTML=b.querySelector('svg').outerHTML;cap.textContent=b.getAttribute('data-cap')||'';dlg.showModal()})});
+  dlg.querySelector('.mphx').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+})();
+</script>
 </body>
 </html>
