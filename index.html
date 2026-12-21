@@ -585,6 +585,27 @@ footer .social a:hover{background:rgba(255,255,255,.06)}
 .revs blockquote{margin:0;font-size:16.5px;line-height:1.6}
 .revs cite{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-style:normal}
 .revs-foot{margin:22px 0 0;color:var(--muted);font-size:15px}
+.gbp{display:grid;grid-template-columns:minmax(280px,4fr) 7fr;gap:24px;align-items:start}
+.gbp-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:18px;box-shadow:var(--shadow);position:sticky;top:calc(var(--hdr) + 16px)}
+.gbp-id{display:flex;gap:14px;align-items:center}
+.gbp-logo{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#fff;font:700 16px/1 var(--display);flex:none}
+.gbp-id b{display:block;font:600 19px/1.25 var(--display)}
+.gbp-id span{color:var(--muted);font-size:14px}
+.gbp-rate{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gbp-rate>b{font:600 46px/1 var(--display);letter-spacing:-.03em}
+.gbp-rate .stars{display:block;color:#f5b400;letter-spacing:3px;font-size:20px}
+.gbp-n{color:var(--muted);font-size:14px}
+.gbp-own{margin:0;display:grid;gap:4px}.gbp-own strong{font:600 16px/1.3 var(--display)}.gbp-own span{color:var(--muted);font-size:14px;line-height:1.5}
+.gbp-btns{display:flex;gap:10px;flex-wrap:wrap}.gbp-btns:not(:has(a:not([hidden]))){display:none}
+.grevs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grev{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:grid;gap:10px;align-content:start;box-shadow:var(--shadow)}
+.grev-top{display:flex;gap:12px;align-items:center}
+.gav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 17px/1 var(--body);flex:none}
+.grev-top b{display:block;font:600 15.5px/1.3 var(--body)}.grev-top small{color:var(--muted);font-size:12.5px}
+.grev .stars{color:#f5b400;letter-spacing:2px;font-size:15px}
+.grev p{margin:0;font-size:16px;line-height:1.6}
+@media (max-width:900px){.gbp{grid-template-columns:1fr}.gbp-card{position:static}}
+@media (max-width:640px){.grevs{grid-template-columns:1fr}}
 .revcta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
 .revcta:not(:has(a:not([hidden]))){display:none}
 .mini-det{border-top:1px solid #24272d;padding-top:12px;display:grid;gap:12px}
@@ -783,21 +804,20 @@ footer .social a:hover{background:rgba(255,255,255,.06)}
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Google reviews</p><h2>What buyers <em>say.</em></h2></div>
-        <p>Every review is 5 stars, and every inspection behind them was done by me.</p>
+        <p>Straight from my Google profile. Every review is 5 stars, and every inspection behind them was done by me.</p>
       </div>
-      <div class="who">
-        <figure>
-          <figcaption><strong>Nigel Devonish, owner</strong><span>Red Seal 310S technician · honours diploma, Centennial College · trained at import and European dealerships · automotive consulting</span></figcaption>
-        </figure>
-        <div>
-          <div class="revs">
-            <article><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;I highly recommend this service. The inspection was detailed, the advice was honest&hellip;&rdquo;</blockquote><cite>Corey P. · Google</cite></article>
-            <article><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;Nigel did an excellent inspection on my car. His attention to detail was impressive&hellip;&rdquo;</blockquote><cite>Thiwanka P. · Google</cite></article>
-            <article><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;Nigel was very helpful inspecting my 2022 Mercedes Sprinter.&rdquo;</blockquote><cite>Harrison D. · Google</cite></article>
-            <article><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;Nigel was amazing. Very glad he helped us. Thank you for your help.&rdquo;</blockquote><cite>V. from Toronto · Google</cite></article>
-          </div>
-          <p class="revs-foot">Reviews from OnSite 310S Inc. on Google Maps.</p>
-          <p class="revcta"><a class="btn js-revall" href="#" target="_blank" rel="noopener" hidden>Read all reviews on Google</a> <a class="btn js-revnew" href="#" target="_blank" rel="noopener" hidden>Had an inspection? Leave a review</a></p>
+      <div class="gbp">
+        <aside class="gbp-card" aria-label="OnSite 310S Inc. on Google">
+          <div class="gbp-id"><span class="gbp-logo" aria-hidden="true">OS</span><div><b>OnSite 310S Inc.</b><span>Mobile vehicle inspection service · Mississauga, ON</span></div></div>
+          <div class="gbp-rate"><b>5.0</b><div><span class="stars" aria-hidden="true">★★★★★</span><span class="gbp-n js-gcount">Google reviews</span></div></div>
+          <p class="gbp-own"><strong>Nigel Devonish, owner</strong><span>Red Seal 310S technician · honours diploma, Centennial College · trained at import and European dealerships</span></p>
+          <div class="gbp-btns"><a class="btn js-revall" href="#" target="_blank" rel="noopener" hidden>See all on Google</a><a class="btn primary js-revnew" href="#" target="_blank" rel="noopener" hidden>Write a review</a></div>
+        </aside>
+        <div class="grevs">
+            <article class="grev"><div class="grev-top"><span class="gav" style="background:#1a73e8" aria-hidden="true">C</span><div><b>Corey P.</b><small>Google review</small></div></div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>&ldquo;I highly recommend this service. The inspection was detailed, the advice was honest&hellip;&rdquo;</p></article>
+            <article class="grev"><div class="grev-top"><span class="gav" style="background:#188038" aria-hidden="true">T</span><div><b>Thiwanka P.</b><small>Google review</small></div></div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>&ldquo;Nigel did an excellent inspection on my car. His attention to detail was impressive&hellip;&rdquo;</p></article>
+            <article class="grev"><div class="grev-top"><span class="gav" style="background:#a142f4" aria-hidden="true">H</span><div><b>Harrison D.</b><small>Google review</small></div></div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>&ldquo;Nigel was very helpful inspecting my 2022 Mercedes Sprinter.&rdquo;</p></article>
+            <article class="grev"><div class="grev-top"><span class="gav" style="background:#e37400" aria-hidden="true">V</span><div><b>V. from Toronto</b><small>Google review</small></div></div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>&ldquo;Nigel was amazing. Very glad he helped us. Thank you for your help.&rdquo;</p></article>
         </div>
       </div>
     </div>
@@ -972,6 +992,7 @@ const REPORT_SERVER = "https://reports.onsite310s.workers.dev"; // Nigel's repor
       if(list.some(x=>safeUrl(x.report)))document.querySelectorAll('.js-sample-cta').forEach(e=>{e.href='#inspections';e.textContent='See real reports'});
     }
     const r=d.reviews||{};
+    if(Number(r.count)>0)document.querySelectorAll('.js-gcount').forEach(e=>e.textContent=Number(r.count)+' Google review'+(Number(r.count)==1?'':'s'));
     [['.js-revall',safeUrl(r.url)],['.js-revnew',safeUrl(r.leave)]].forEach(([sel,u])=>{if(u)document.querySelectorAll(sel).forEach(e=>{e.href=u;e.hidden=false})});
   }
   fetch(REPORT_SERVER+'/showcase?from=site',{cache:'no-cache'}).then(x=>x.ok?x.json():null).then(render).catch(()=>{});
@@ -1074,7 +1095,7 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
   /* scroll reveals, staggered within each group */
   if(motion){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -4% 0px',threshold:0});
-    [['.sec-head',0],['.cx article',1],['.lead-in > div',1],['.flag',1],['.checks article',1],['.proc li',1],['.revs article',1],['.who figure',0],['.path li',1],['.scope > div',1],['.steps li',1],['.rail',0],['.samph',0],['.sample',0],['.samplecta',0],['.mini',0],['.fine',0],['.contact-card',0],['.paycard',0],['.faq details',0],['.keypts > div',1],['.terms .btn',0],['.finds li',1]].forEach(function(g){
+    [['.sec-head',0],['.cx article',1],['.lead-in > div',1],['.flag',1],['.checks article',1],['.proc li',1],['.revs article',1],['.grev',1],['.gbp-card',0],['.who figure',0],['.path li',1],['.scope > div',1],['.steps li',1],['.rail',0],['.samph',0],['.sample',0],['.samplecta',0],['.mini',0],['.fine',0],['.contact-card',0],['.paycard',0],['.faq details',0],['.keypts > div',1],['.terms .btn',0],['.finds li',1]].forEach(function(g){
       document.querySelectorAll(g[0]).forEach(function(el){
         if(el.closest('.hero'))return;
         el.classList.add('rv');
