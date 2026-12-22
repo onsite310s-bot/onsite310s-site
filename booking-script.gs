@@ -13,6 +13,17 @@
  *   copy the Web app URL into BOOKING_SCRIPT_URL in index.html.
  *
  * Nothing here is secret. It only ever emails the account that runs it.
+ *
+ * WhatsApp ping (optional, email still goes out either way):
+ *   1. Get a free CallMeBot key for your own WhatsApp number (see callmebot.com,
+ *      "WhatsApp API": you message their bot once from your phone and it replies with your key).
+ *   2. In this Apps Script project: Project Settings > Script properties > Add:
+ *        WA_PHONE  = your WhatsApp number with country code, e.g. +16475551234
+ *        WA_APIKEY = the key CallMeBot sent you
+ *   3. Run testWhatsAppPing once from the editor and allow access, then
+ *      Deploy > Manage deployments > Edit > Version: New version > Deploy (the web app address stays the same).
+ *   The ping holds only the booking number, the car, the area and how they're paying.
+ *   The customer's name and phone stay in the email.
  */
 
 var FOLDER_NAME = 'OnSite 310S bookings';
@@ -100,11 +111,35 @@ function doPost(e) {
     var email = clean_(d.email);
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg.replyTo = email;
     MailApp.sendEmail(msg);
+    waPing_('New OnSite booking ' + ref + ': ' + (/^https?:\/\//i.test(car) ? 'listing link' : car.slice(0, 80)) +
+      (loc ? ' at ' + loc.slice(0, 60) : '') + ' (' + (d.pay === 'etransfer' ? 'e-Transfer' : 'card') + '). Details are in your email.');
 
     return reply_({ ok: true, ref: ref });
   } catch (err) {
     return reply_({ ok: false, error: 'Something went wrong sending your booking. Please try again or message me on WhatsApp.' });
   }
+}
+
+// Sends a short WhatsApp message to the business owner through CallMeBot, if set up. Never blocks a booking.
+function waPing_(text) {
+  try {
+    var p = PropertiesService.getScriptProperties();
+    var phone = String(p.getProperty('WA_PHONE') || '').replace(/[^\d+]/g, '');
+    var key = String(p.getProperty('WA_APIKEY') || '').trim();
+    if (!phone || !key) return false;
+    var url = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(phone) +
+      '&text=' + encodeURIComponent(text) + '&apikey=' + encodeURIComponent(key);
+    var r = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    return r.getResponseCode() === 200;
+  } catch (err) {
+    return false;
+  }
+}
+
+// Run this once from the Apps Script editor to check the WhatsApp ping.
+function testWhatsAppPing() {
+  var ok = waPing_('Test from your OnSite 310S booking form. If you see this, booking pings work.');
+  Logger.log(ok ? 'Sent. Check WhatsApp.' : 'Not sent. Check WA_PHONE and WA_APIKEY in Script properties.');
 }
 
 function folder_() {
