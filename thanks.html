@@ -156,6 +156,19 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
     <span>Red Seal 310S Licensed Automotive Technician · <a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy</a></span>
   </div>
 </footer>
+<script>
+/* Ad tracking: same ids as index.html. Empty = nothing loads. GOOGLE_PAID = the "paid booking" conversion's send_to. */
+var GOOGLE_TAG="", GOOGLE_PAID="", META_PIXEL="";
+(function(){
+  var ref='';try{ref=sessionStorage.getItem('os_ref')||''}catch(e){}
+  var once='';try{once=sessionStorage.getItem('os_paid_sent')||''}catch(e){}
+  if(!ref||once===ref)return; /* count each paid booking once, and only when it came from the booking form */
+  try{sessionStorage.setItem('os_paid_sent',ref)}catch(e){}
+  window.dataLayer=window.dataLayer||[];dataLayer.push({event:'os_paid'});
+  if(GOOGLE_TAG){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GOOGLE_TAG);document.head.appendChild(g);window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GOOGLE_TAG);if(GOOGLE_PAID)gtag('event','conversion',{send_to:GOOGLE_PAID,value:150,currency:'CAD',transaction_id:ref})}
+  if(META_PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',META_PIXEL);fbq('track','Purchase',{value:150,currency:'CAD'},{eventID:ref})}
+})();
+</script>
 <script>try{var r=sessionStorage.getItem('os_ref');if(r&&/^OS-[0-9A-Z-]+$/.test(r)){document.querySelectorAll('.js-refline').forEach(function(e){e.textContent=' (booking '+r+')'})}}catch(e){}</script>
 </body>
 </html>
