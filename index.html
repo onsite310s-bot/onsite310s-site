@@ -1198,6 +1198,71 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
 })();
 </script>
 <script>
+/* ===== Website chat assistant (AI). Off until the Apps Script has its Claude API key: set CHAT_ON = true then. ===== */
+const CHAT_ON = false;
+(function(){
+  if(!CHAT_ON||!BOOKING_SCRIPT_URL) return;
+  const css=`.chat-fab{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:46;display:inline-flex;align-items:center;gap:10px;padding:14px 20px 14px 16px;border-radius:999px;border:0;background:var(--gold);color:#fff;font:600 15px/1 var(--body);box-shadow:0 14px 34px -12px rgba(29,79,208,.7);cursor:pointer}
+.chat-fab svg{width:22px;height:22px}
+.chat-panel{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--night);color:#f1efe9}
+.chat-head b{display:block;font:600 16px/1.2 var(--display)}.chat-head small{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(241,239,233,.6)}
+.chat-x{background:transparent;border:0;color:inherit;font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+.chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.chat-m{max-width:85%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.chat-m.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.chat-m.me{align-self:flex-end;background:var(--signal);color:#fff;border-bottom-right-radius:6px}
+.chat-m.typing{color:var(--muted);font-style:italic}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:var(--paper)}
+.chat-chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:500 13px/1 var(--body);cursor:pointer}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+.chat-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 14px;font:400 15px/1.2 var(--body);background:var(--paper);color:var(--ink)}
+.chat-form button{border:0;border-radius:999px;padding:0 16px;background:var(--gold);color:#fff;font:600 14px/1 var(--body);cursor:pointer}
+.chat-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px 10px;background:var(--card);font-size:11.5px;color:var(--muted)}
+.chat-foot a{color:var(--gold-tx);font-weight:600;white-space:nowrap}
+@media (max-width:760px){.chat-fab{bottom:calc(86px + env(safe-area-inset-bottom,0px));right:14px;padding:12px}.chat-fab span{display:none}.chat-panel{right:12px;left:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:min(72vh,560px)}}`;
+  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
+  const fab=document.createElement('button');fab.type='button';fab.className='chat-fab';fab.setAttribute('aria-label','Ask a question');fab.innerHTML=ico+'<span>Ask a question</span>';
+  const panel=document.createElement('section');panel.className='chat-panel';panel.setAttribute('aria-label','Chat with the OnSite 310S assistant');
+  panel.innerHTML='<div class="chat-head"><div><b>Ask OnSite 310S</b><small>AI assistant · answers from this site</small></div><button type="button" class="chat-x" aria-label="Close chat">&times;</button></div><div class="chat-log" aria-live="polite"></div><div class="chat-chips"><button type="button">How much is it?</button><button type="button">Which areas do you cover?</button><button type="button">What do you check?</button></div><form class="chat-form"><input name="q" type="text" maxlength="1000" autocomplete="off" placeholder="Type your question" aria-label="Your question"><button type="submit">Send</button></form><div class="chat-foot"><span>Please don\'t share card numbers. Chats are saved so Nigel can read them.</span><a href="#book">Book now</a></div>';
+  document.body.appendChild(fab);document.body.appendChild(panel);
+  const log=panel.querySelector('.chat-log'),form=panel.querySelector('.chat-form'),input=form.elements.q,chips=panel.querySelector('.chat-chips');
+  const KEY='os_chat';let st8={sid:'',msgs:[]};
+  try{st8=JSON.parse(sessionStorage.getItem(KEY)||'null')||st8}catch(_){}
+  if(!st8.sid)st8.sid='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st8))}catch(_){}};
+  const add=(cls,t)=>{const m=document.createElement('div');m.className='chat-m '+cls;m.textContent=t;log.appendChild(m);log.scrollTop=log.scrollHeight;return m};
+  add('bot','Hi, I\'m the OnSite 310S AI assistant. Ask me about the price, areas, what Nigel checks or how booking works.');
+  st8.msgs.forEach(m=>add(m.role==='user'?'me':'bot',m.content));
+  if(st8.msgs.length)chips.hidden=true;
+  let busy=false;
+  const send=async q=>{
+    q=String(q||'').trim().slice(0,1000); if(!q||busy) return;
+    busy=true;chips.hidden=true;input.value='';
+    st8.msgs.push({role:'user',content:q});save();add('me',q);
+    const wait=add('bot typing','Typing…');
+    if(window.osTrack&&st8.msgs.length===1)osTrack('chat');
+    let reply='';
+    try{
+      const src=(()=>{try{return sessionStorage.getItem('os_src')||''}catch(_){return ''}})();
+      const r=await fetch(BOOKING_SCRIPT_URL,{method:'POST',body:JSON.stringify({kind:'chat',sid:st8.sid,src,messages:st8.msgs.slice(-12)})});
+      const out=await r.json().catch(()=>({}));
+      if(out&&out.ok&&out.reply)reply=String(out.reply);
+      else if(out&&out.error==='busy')reply='I\'ve answered a lot of questions today. Please use the booking form, or WhatsApp Nigel at (647) 500-3107.';
+    }catch(_){}
+    if(!reply)reply='Sorry, I couldn\'t answer just now. The booking form is on this page, or you can WhatsApp Nigel at (647) 500-3107.';
+    wait.remove();add('bot',reply);st8.msgs.push({role:'assistant',content:reply});save();busy=false;input.focus();
+  };
+  fab.addEventListener('click',()=>{panel.classList.add('open');fab.hidden=true;setTimeout(()=>input.focus(),50)});
+  panel.querySelector('.chat-x').addEventListener('click',()=>{panel.classList.remove('open');fab.hidden=false});
+  panel.querySelector('.chat-foot a').addEventListener('click',()=>{panel.classList.remove('open');fab.hidden=false});
+  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.textContent)});
+  form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+})();
+</script>
+<script>
 /* ===== Motion: header, scroll progress, reveals, timelines, swipe rails, phone dock ===== */
 (function(){
   var root=document.documentElement, motion=root.classList.contains('js-motion');
