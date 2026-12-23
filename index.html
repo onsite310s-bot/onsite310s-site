@@ -1199,7 +1199,7 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
 </script>
 <script>
 /* ===== Website chat assistant (AI). Off until the Apps Script has its Claude API key: set CHAT_ON = true then. ===== */
-const CHAT_ON = false;
+const CHAT_ON = true;
 (function(){
   if(!CHAT_ON||!BOOKING_SCRIPT_URL) return;
   const css=`.chat-fab{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:46;display:inline-flex;align-items:center;gap:10px;padding:14px 20px 14px 16px;border-radius:999px;border:0;background:var(--gold);color:#fff;font:600 15px/1 var(--body);box-shadow:0 14px 34px -12px rgba(29,79,208,.7);cursor:pointer}
@@ -1247,7 +1247,7 @@ const CHAT_ON = false;
     let reply='';
     try{
       const src=(()=>{try{return sessionStorage.getItem('os_src')||''}catch(_){return ''}})();
-      const r=await fetch(BOOKING_SCRIPT_URL,{method:'POST',body:JSON.stringify({kind:'chat',sid:st8.sid,src,messages:st8.msgs.slice(-12)})});
+      const r=await fetch(BOOKING_SCRIPT_URL,{method:'POST',body:JSON.stringify({kind:'chat',company:'chat',sid:st8.sid,src,messages:st8.msgs.slice(-12)})});
       const out=await r.json().catch(()=>({}));
       if(out&&out.ok&&out.reply)reply=String(out.reply);
       else if(out&&out.error==='busy')reply='I\'ve answered a lot of questions today. Please use the booking form, or WhatsApp Nigel at (647) 500-3107.';
