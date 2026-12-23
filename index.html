@@ -1152,7 +1152,7 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
   try{const o=JSON.parse(localStorage.getItem(DRAFT)||'null');if(o&&Date.now()-o.t<3*864e5){KEYS.forEach(k=>{const el=form.elements[k];if(!el||!o[k])return;if(el instanceof RadioNodeList||el.length&&el[0]&&el[0].type==='radio'){[...el].forEach(r=>r.checked=r.value===o[k])}else if(!el.value)el.value=o[k]});if(o.when||o.notes||o.price)form.querySelector('.bf-more').open=true}else if(o)localStorage.removeItem(DRAFT)}catch(_){}
   form.addEventListener('change',saveDraft);
   let dt;form.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(saveDraft,400)});
-  const alertNigel=data=>{try{fetch('/.netlify/functions/booking-alert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).catch(()=>{})}catch(_){}};
+  const alertNigel=data=>{try{fetch('https://onsite310s-receptionist.onsite310s.workers.dev/booking-alert',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data),keepalive:true}).catch(()=>{})}catch(_){}};
   form.addEventListener('input',e=>e.target.classList.remove('bad'));
   form.addEventListener('submit',async e=>{
     e.preventDefault(); say('');
