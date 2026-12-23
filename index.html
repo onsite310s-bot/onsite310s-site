@@ -1244,15 +1244,16 @@ const CHAT_ON = true;
     st8.msgs.push({role:'user',content:q});save();add('me',q);
     const wait=add('bot typing','Typing…');
     if(window.osTrack&&st8.msgs.length===1)osTrack('chat');
-    let reply='';
+    let reply='',why='no_response';
     try{
       const src=(()=>{try{return sessionStorage.getItem('os_src')||''}catch(_){return ''}})();
       const r=await fetch(BOOKING_SCRIPT_URL,{method:'POST',body:JSON.stringify({kind:'chat',company:'chat',sid:st8.sid,src,messages:st8.msgs.slice(-12)})});
       const out=await r.json().catch(()=>({}));
+      why=out&&out.ok&&!out.reply?'old_script':((out&&(out.why||out.error))||('http_'+r.status));
       if(out&&out.ok&&out.reply)reply=String(out.reply);
       else if(out&&out.error==='busy')reply='I\'ve answered a lot of questions today. Please use the booking form, or WhatsApp Nigel at (647) 500-3107.';
     }catch(_){}
-    if(!reply)reply='Sorry, I couldn\'t answer just now. The booking form is on this page, or you can WhatsApp Nigel at (647) 500-3107.';
+    if(!reply){reply='Sorry, I couldn\'t answer just now. The booking form is on this page, or you can WhatsApp Nigel at (647) 500-3107.';if(/chatdebug/.test(location.hash))reply+=' [check: '+why+']'}
     wait.remove();add('bot',reply);st8.msgs.push({role:'assistant',content:reply});save();busy=false;input.focus();
   };
   fab.addEventListener('click',()=>{panel.classList.add('open');fab.hidden=true;setTimeout(()=>input.focus(),50)});
