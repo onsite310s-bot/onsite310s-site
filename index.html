@@ -1200,8 +1200,9 @@ function sel(b){const n=b.previousElementSibling;const r=document.createRange();
 <script>
 /* ===== Website chat assistant (AI). Off until the Apps Script has its Claude API key: set CHAT_ON = true then. ===== */
 const CHAT_ON = true;
+const CHAT_URL = "https://onsite310s-receptionist.onsite310s.workers.dev/webchat"; // Nigel's Cloudflare worker, holds the Claude key
 (function(){
-  if(!CHAT_ON||!BOOKING_SCRIPT_URL) return;
+  if(!CHAT_ON||!CHAT_URL) return;
   const css=`.chat-fab{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:46;display:inline-flex;align-items:center;gap:10px;padding:14px 20px 14px 16px;border-radius:999px;border:0;background:var(--gold);color:#fff;font:600 15px/1 var(--body);box-shadow:0 14px 34px -12px rgba(29,79,208,.7);cursor:pointer}
 .chat-fab svg{width:22px;height:22px}
 .chat-panel{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);overflow:hidden}
@@ -1247,7 +1248,7 @@ const CHAT_ON = true;
     let reply='',why='no_response';
     try{
       const src=(()=>{try{return sessionStorage.getItem('os_src')||''}catch(_){return ''}})();
-      const r=await fetch(BOOKING_SCRIPT_URL,{method:'POST',body:JSON.stringify({kind:'chat',company:'chat',sid:st8.sid,src,messages:st8.msgs.slice(-12)})});
+      const r=await fetch(CHAT_URL,{method:'POST',body:JSON.stringify({kind:'chat',sid:st8.sid,src,messages:st8.msgs.slice(-12)})});
       const out=await r.json().catch(()=>({}));
       why=out&&out.ok&&!out.reply?'old_script':((out&&(out.why||out.error))||('http_'+r.status));
       if(out&&out.ok&&out.reply)reply=String(out.reply);
