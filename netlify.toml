@@ -36,3 +36,23 @@
   from = "/index%20(11).html"
   to = "/"
   status = 301
+
+[[redirects]]
+  from = "/index (1).html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/index (8).html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/index (10).html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/index (11).html"
+  to = "/"
+  status = 301
