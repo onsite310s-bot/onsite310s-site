@@ -15,3 +15,24 @@
   from = "/blog/*"
   to = "/blog.html"
   status = 200
+
+# Old file names from earlier uploads (deleted Nov 2026): send them to the home page instead of a 404
+[[redirects]]
+  from = "/index%20(1).html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/index%20(8).html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/index%20(10).html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/index%20(11).html"
+  to = "/"
+  status = 301
