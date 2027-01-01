@@ -56,3 +56,9 @@
   from = "/index (11).html"
   to = "/"
   status = 301
+
+# /showcase is not a page: Google read it out of the script that loads the inspection cards from the report server
+[[redirects]]
+  from = "/showcase"
+  to = "/"
+  status = 301
